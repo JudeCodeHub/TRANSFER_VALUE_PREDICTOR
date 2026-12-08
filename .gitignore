@@ -1,0 +1,90 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+.venv/
+.venv-*/
+venv/
+env/
+ENV/
+.env
+.env.*
+!.env.example
+
+# Python tooling and caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.hypothesis/
+.tox/
+.nox/
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data and generated ML artefacts
+data/
+models/
+mlruns/
+reports/
+*.parquet
+*.feather
+*.pkl
+*.pickle
+*.joblib
+*.onnx
+
+# Documentation requested to remain local during development
+docs/
+*.pdf
+/*.md
+
+# Frontend / Node.js
+node_modules/
+.next/
+out/
+dist/
+coverage/
+.turbo/
+.vercel/
+*.tsbuildinfo
+pnpm-debug.log*
+npm-debug.log*
+yarn-debug.log*
+
+# Local IDE and OS files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Local logs and temporary files
+*.log
+*.tmp
+*.temp
+tmp/
+temp/
+
+# Secrets and cloud credentials
+.aws/
+.kaggle/
+*.pem
+*.key
+*.crt
+credentials.json
+service-account*.json
+/*.md
