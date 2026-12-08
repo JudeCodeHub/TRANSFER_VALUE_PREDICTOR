@@ -1,0 +1,36 @@
+project:
+  name: transfer-value-predictor
+  random_seed: 42
+
+paths:
+  raw_data: data/raw
+  interim_data: data/interim
+  processed_data: data/processed
+  models: models
+  reports: reports
+
+data:
+  training_leagues:
+    - premier_league
+    - la_liga
+    - bundesliga
+    - serie_a
+    - ligue_1
+  serving_league: premier_league
+  target: market_value_eur
+  valuation_date_column: valuation_date
+
+split:
+  train_end: null
+  validation_end: null
+  test_start: null
+
+training:
+  target_transform: log1p
+  baseline: median
+  cv_splits: 5
+  tuning_trials: 30
+
+api:
+  host: 127.0.0.1
+  port: 8000
