@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function NotFound() { return <main className="mx-auto max-w-xl py-20 text-center"><h1 className="text-3xl font-bold">Player not found</h1><p className="mt-2 text-[var(--muted)]">That profile does not exist or is not available yet.</p><Link className="mt-5 inline-block rounded-xl bg-[var(--accent)] px-4 py-2 font-semibold text-white" href="/">Back to search</Link></main>; }

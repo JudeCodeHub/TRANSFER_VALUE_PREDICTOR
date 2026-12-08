@@ -1,0 +1,2 @@
+import { test, expect } from "@playwright/test";
+test("home page exposes the player search flow", async ({ page }) => { await page.goto("/"); await expect(page.getByRole("heading", { name: /clearer way to explore player value/i })).toBeVisible(); await expect(page.getByRole("textbox", { name: /search for a player/i })).toBeVisible(); await expect(page.getByRole("link", { name: /how it works/i })).toBeVisible(); });
