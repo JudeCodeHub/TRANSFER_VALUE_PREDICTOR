@@ -1,4 +1,5 @@
-.PHONY: setup lint test data train api web
+
+.PHONY: setup lint test data data-download train api web
 
 PYTHON := .venv/bin/python
 PIP := .venv/bin/pip
@@ -14,7 +15,10 @@ test:
 	$(PYTHON) -m pytest
 
 data:
-	@echo "Data pipeline not implemented yet."
+	$(PYTHON) -m tvp.data.clean
+
+data-download:
+	$(PYTHON) -m tvp.data.download
 
 train:
 	@echo "Training pipeline not implemented yet."
