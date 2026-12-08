@@ -1,6 +1,8 @@
 """FastAPI prediction service."""
 
+import logging
 import os
+import time
 from contextlib import asynccontextmanager
 from typing import Any
 
@@ -60,6 +62,8 @@ app = FastAPI(
     description="Estimate Premier League player market value with a range and explanations.",
     lifespan=lifespan,
 )
+logger = logging.getLogger("tvp.api")
+request_counts: dict[str, list[float]] = {}
 origins = [
     origin.strip() for origin in os.getenv("CORS_ORIGINS", "http://localhost:3000").split(",")
 ]
@@ -70,6 +74,31 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.middleware("http")
+async def request_logging_and_rate_limit(request: Request, call_next):
+    """Log request timing and limit prediction traffic in-process."""
+    started = time.perf_counter()
+    if request.url.path.startswith("/v1/predict") or request.url.path == "/v1/explain":
+        now = time.time()
+        client_host = request.client.host if request.client else "unknown"
+        history = [stamp for stamp in request_counts.get(client_host, []) if now - stamp < 60]
+        if len(history) >= 60:
+            from fastapi.responses import JSONResponse
+
+            return JSONResponse(status_code=429, content={"detail": "Rate limit exceeded"})
+        history.append(now)
+        request_counts[client_host] = history
+    response = await call_next(request)
+    logger.info(
+        "%s %s %s %.3fs",
+        request.method,
+        request.url.path,
+        response.status_code,
+        time.perf_counter() - started,
+    )
+    return response
 
 
 def _require_artifacts(request: Request) -> dict[str, Any]:
