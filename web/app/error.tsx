@@ -1,0 +1,2 @@
+"use client";
+export default function ErrorPage({ reset }: { error: Error & { digest?: string }; reset: () => void }) { return <main className="mx-auto max-w-xl py-20 text-center"><h1 className="text-2xl font-bold">Something went wrong</h1><p className="mt-2 text-[var(--muted)]">We could not load this view. Please try again.</p><button className="mt-5 rounded-xl bg-[var(--accent)] px-4 py-2 font-semibold text-white" onClick={() => reset()}>Try again</button></main>; }
